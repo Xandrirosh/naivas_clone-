@@ -10,6 +10,7 @@ import Image1 from '../assets/minute_delivery.png'
 import Image2 from '../assets/Best_Prices_Offers.png'
 import Image3 from '../assets/Wide_Assortment.png'
 import priceWithDiscount from '../utils/priceWithDiscount.js'
+import AddToCartButton from '../components/AddToCartButton.jsx'
 const ProductDisplayPage = () => {
   const params = useParams()
   let productId = params?.product?.split('-')?.slice(-1)[0]
@@ -101,7 +102,7 @@ const ProductDisplayPage = () => {
             </button>
           </div>
         </div>
-        <div className='my-4'>
+        <div className='my-4 hidden lg:block md:block sm:block'>
           <div>
             <p className='font-semibold'>Description</p>
             <p className='text-sm'>{data.description}</p>
@@ -148,7 +149,10 @@ const ProductDisplayPage = () => {
             data.stock === 0 ? (
               <p className='text-red-600 font-semibold text-sm'>Out of Stock</p>
             ) : (
-              <button className='my-2 px-4 py-1 bg-green-600 hover:bg-green-700 text-white rounded'>Add</button>
+              //<button className='my-2 px-4 py-1 bg-green-600 hover:bg-green-700 text-white rounded'>Add</button>
+              <div className='my-2 flex'>
+                <AddToCartButton data={data}/>
+              </div>
             )
           }
 
@@ -192,6 +196,27 @@ const ProductDisplayPage = () => {
               <p >Choose from 5000+ products across food , personal care , household & other categories.</p>
             </div>
           </div>
+        </div>
+        {/** only for mobile*/}
+        <div className='my-4  hidden:block hidden:block hidden:block'>
+          <div>
+            <p className='font-semibold'>Description</p>
+            <p className='text-sm'>{data.description}</p>
+          </div>
+          <div>
+            <p className='font-semibold'>Unit</p>
+            <p className='text-sm'>{data.unit}</p>
+          </div>
+          {
+            data?.more_details &&
+            Object.keys(data.more_details).map((element, index) => (
+              <div key={element}>
+                <p className='font-semibold'>{element}</p>
+                <p className='text-sm'>{data.more_details[element]}</p>
+              </div>
+            ))
+          }
+
         </div>
       </div>
     </section>

@@ -7,32 +7,13 @@ import SummaryApi from '../common/SummaryApi.js'
 import Axios from '../utils/Axios.js'
 import AxiosToastError from '../utils/AxiosToastError.js'
 import toast from 'react-hot-toast'
+import { useGlobalContext } from '../provider/GlobalProvider.jsx'
+import AddToCartButton from './AddToCartButton.jsx'
 
 const CardProduct = ({ data }) => {
     const url = `/product/${validUrlConvert(data.name)}-${data._id}`
     const [loading, setLoading]=useState(false)
-
-    const handleAddToCart =async (e)=>{
-        e.preventDefault()
-        e.stopPropagation()
-        try {
-           setLoading(true) 
-           const response = await Axios({
-            ...SummaryApi.addToCart,
-            data:{
-                productId : data?._id
-            }
-           })
-          const {data: responseData} = response
-          if(responseData.success){
-            toast.success(responseData.message)
-          }
-        } catch (error) {
-          AxiosToastError(error)  
-        }finally{
-            setLoading(false)
-        }
-    }
+   
     return (
         <Link to={url} className='border py-1 lg:p-4 grid gap-1 lg:gap-3 min-w-32  max-w-36 lg:max-w-52 lg:min-w-52 rounded bg-white'>
             <div className='min-h-20 w-full max-h-24 lg:max-h-32 rounded overflow-hidden'>
@@ -67,7 +48,7 @@ const CardProduct = ({ data }) => {
                         data.stock === 0 ? (
                             <p className='text-red-600 font-semibold text-sm text-center'>Out of Stock</p>
                         ) : (
-                            <button onClick={handleAddToCart} className='bg-green-600 hover:bg-green-700  py-0 lg:py-1 px-1 lg:px-2 rounded text-white '>Add</button>
+                            <AddToCartButton data={data}/>
                         )
                     }
                 </div>

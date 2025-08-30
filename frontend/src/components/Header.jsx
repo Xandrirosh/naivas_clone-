@@ -10,15 +10,19 @@ import { GoTriangleDown } from "react-icons/go";
 import { GoTriangleUp } from "react-icons/go";
 import UserMenu from './UserMenu';
 import DisplayPriceKSH from '../utils/DisplayPriceKSH';
+import { useGlobalContext } from '../provider/GlobalProvider';
+import DisplayCartItem from './DisplayCartItem';
 const Header = () => {
     const [isMobile] = UseMobile()
     const isSearchPage = location.pathname === '/search'
     const navigate = useNavigate()
     const user = useSelector((state) => state?.user)
     const [openUserMenu, setOpenUserMenu] = useState(false)
+    const [openCartSection, setOpenCartSection] = useState(false)
     const cartItem = useSelector(state => state.cartItem.cart)
-    const [totalPrice, setTotalPrice] = useState(0)
-    const [totalQty, setTotalQty] = useState(0)
+    //  const [totalPrice, setTotalPrice] = useState(0)
+    //  const [totalQty, setTotalQty] = useState(0)
+    const { totalPrice, totalQty } = useGlobalContext()
 
     const redirectToLogin = () => {
         navigate('/login')
@@ -36,12 +40,17 @@ const Header = () => {
         navigate('/user')
     }
 
-    useEffect(() => {
+    {/**  useEffect(() => {
         const qty = cartItem.reduce((prev, cur)=>{
             return prev + cur.quantity
         },0)
         setTotalQty(qty)
-    }, [cartItem])
+
+         const tPrice = cartItem.reduce((prev, cur)=>{
+            return prev + (cur.productId.price * cur.quantity)
+        },0)
+        setTotalPrice(tPrice)
+    }, [cartItem])*/}
     return (
         <header className='lg:h-20 h-24 lg:shadow-lg sticky top-0 z-40 flex  flex-col justify-center gap-1 bg-white'>
             {
@@ -105,12 +114,12 @@ const Header = () => {
                                         <button onClick={redirectToLogin} className='text-lg px-2'>Login</button>
                                     )
                                 }
-                                <button className='flex items-center bg-green-800 hover:bg-green-700 px-3 py-3 rounded text-white'>
+                                <button onClick={()=>setOpenCartSection(true)} className='flex items-center bg-green-800 hover:bg-green-700 px-3 py-3 rounded text-white'>
                                     {/**cart icon  */}
                                     <div className='animate-bounce'>
                                         <BsCart4 size={28} />
                                     </div>
-                                    <div className='font-semibold'>
+                                    <div className='font-semibold text-sm'>
                                         {
                                             cartItem[0] ? (
                                                 <div>
@@ -132,6 +141,11 @@ const Header = () => {
             <div className='container mx-auto px-2 lg:hidden'>
                 <Search />
             </div>
+            {
+                openCartSection && (
+                    <DisplayCartItem close={()=>setOpenCartSection(false)}/>
+                )
+            }
         </header>
     )
 }

@@ -13,6 +13,8 @@ import uploadRouter from './route/uploadroute.js'
 import subCategoryRoute from './route/subcategoryroute.js'
 import productRouter from './route/productroutes.js'
 import cartRouter from './route/cartroutes.js'
+import addressRouter from './route/addressroute.js'
+import orderRouter from './route/orderRoute.js'
 
 const PORT = process.env.PORT || 8000
 
@@ -26,17 +28,20 @@ app.use(cors({
 app.use(express.json())
 app.use(express.urlencoded({ extended: false }));
 app.use(cookieParser())
-app.use(morgan())
+app.disable('x-powered-by')
+app.use(morgan('dev'))
 app.use(helmet({
     crossOriginResourcePolicy: false
 }))
 
 app.use('/api/user', userRouter)
-app.use('/api/category', categoryRouter)  
+app.use('/api/category', categoryRouter)
 app.use('/api/file', uploadRouter)
-app.use('/api/subcategory', subCategoryRoute) 
+app.use('/api/subcategory', subCategoryRoute)
 app.use('/api/product', productRouter)
-app.use('/api/cart',cartRouter)
+app.use('/api/cart', cartRouter)
+app.use('/api/address', addressRouter)
+app.use('/api/order', orderRouter)
 
 connectDB().then(() => {
     app.listen(PORT, () => {

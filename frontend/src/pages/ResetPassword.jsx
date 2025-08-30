@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react'
+import { useEffect, useState } from 'react'
 import { Link, useLocation, useNavigate } from 'react-router-dom'
 import { FaEyeSlash } from "react-icons/fa";
 import { FaEye } from "react-icons/fa";
@@ -45,13 +45,8 @@ const ResetPassword = () => {
     })
   }
 
-
-  console.log('resetPassword', data)
-
   const handleSubmit = async (e) => {
     e.preventDefault()
-
-
     try {
       const response = await Axios({
         ...SummaryApi.resetPassword,

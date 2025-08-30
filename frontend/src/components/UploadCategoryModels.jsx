@@ -12,7 +12,7 @@ const UploadCategoryModels = ({ close, fetchData}) => {
     })
     const [loading, setLoading] = useState(false);
 
-    const handleOnChange = (e) => {
+    const handleOnChange = (e) => { 
         const { name, value } = e.target;
         setData((prev) => ({
             ...prev,

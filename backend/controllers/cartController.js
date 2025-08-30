@@ -73,3 +73,68 @@ export const getCartItems = async (req, res) => {
         });
     }
 }
+
+export const updateCartItemQty = async (req, res) => {
+    try {
+        const userId = req.userId
+        const { _id, qty } = req.body
+
+        if (!_id || !qty) {
+            return res.status(400).json({
+                message: 'provide _id & qty'
+            })
+        }
+
+        const updateCartItem = await cartModel.updateOne({
+            _id: _id,
+            userId: userId
+        }, {
+            quantity: qty
+        })
+
+        return res.json({
+            message: 'updated cart',
+            error: false,
+            success: true,
+            data: updateCartItem
+        });
+
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message || 'Internal Server Error',
+            error: true,
+            success: false
+        });
+    }
+}
+
+export const deleteCartItemQty = async (req, res) => {
+    try {
+        const userId = req.userId
+        const { _id } = req.body
+
+        if (!_id) {
+            return res.status(400).json({
+                message: 'provide _id ',
+                error: true,
+                success: false
+            })
+        }
+
+        const deleteCartItem = await cartModel.deleteOne({ _id: _id, userId: userId })
+        return res.json({
+            message: 'Item removed',
+            error: false,
+            success: true,
+            data: deleteCartItem
+        });
+
+
+    } catch (error) {
+        return res.status(500).json({
+            message: error.message || 'Internal Server Error',
+            error: true,
+            success: false
+        });
+    }
+}

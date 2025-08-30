@@ -1,38 +1,42 @@
-import mongoose  from "mongoose";
+import mongoose from "mongoose";
 
-const addressSchema =new mongoose.Schema({
-    address_line:{
-        type,String,
-        default:''
+const addressSchema = new mongoose.Schema({
+    address_line: {
+        type: String,
+        default: ''
     },
-     city:{
-        type,String,
-        default:''
+    city: {
+        type: String,
+        default: ''
     },
-     state:{
-        type,String,
-        default:''
+    state: {
+        type: String,
+        default: ''
     },
-     pincode:{
-        type,String,
-      
+    pincode: {
+        type: String,
+
     },
-     country:{
-        type,String,
-     
+    country: {
+        type: String,
+
     },
-    mobile:{
-        type:Number,
-        default:null
+    mobile: {
+        type: Number,
+        default: null
     },
-    status:{
-        type:Boolean,
+    status: {
+        type: Boolean,
         default: true
-    }
+    },
+    userId: {
+        type: mongoose.Schema.ObjectId,
+        default: ''
+    },
 },
-{
-    timestamps:true
-})
+    {
+        timestamps: true
+    })
 
 const addressModel = mongoose.model('Address', addressSchema)
 export default addressModel
